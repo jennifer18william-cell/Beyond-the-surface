@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-navy: #0B1733;
+    --bg-navy-deep: #071024;
+    --text-white: #FFFFFF;
+    --font-serif-editorial: "Times New Roman", Times, Georgia, serif;
+  }
+
+  html,
+  body {
+    background-color: var(--bg-navy);
+    color: var(--text-white);
+    font-family: var(--font-serif-editorial);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+}
+
+.font-times {
+  font-family: "Times New Roman", Times, Georgia, serif;
+}
+
+/* Subtle architectural contrast shadow where foreground typography overlaps bright photography */
+.hero-display-shadow {
+  text-shadow:
+    0 2px 18px rgba(7, 16, 36, 0.58),
+    0 1px 3px rgba(7, 16, 36, 0.42);
+}
+
+.hero-side-shadow {
+  text-shadow: 0 2px 14px rgba(7, 16, 36, 0.48);
+}
+
+/* Subtle panel entrance */
+@keyframes panelReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.panel-reveal {
+  animation: panelReveal 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-reveal {
+    animation: none !important;
+    transform: none !important;
+  }
+}
